@@ -79,7 +79,7 @@ export const siteConfig: PortfolioConfig = {
       height: 630,
       alt: "Aayu Sehgal, AI full-stack engineer",
     },
-    twitterCreator: "@sehgalaayu1",
+    twitterCreator: "@sehgalaayuu",
     icon: "/favicon.svg",
     appleIcon: "/apple-touch-icon.png",
     googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",

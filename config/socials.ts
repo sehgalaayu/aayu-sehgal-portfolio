@@ -28,8 +28,8 @@ export const socialsConfig: SocialLink[] = [
   {
     id: "x",
     platform: "X (Twitter)",
-    handle: "@sehgalaayu1",
-    href: "https://x.com/sehgalaayu1",
+    handle: "@sehgalaayuu",
+    href: "https://x.com/sehgalaayuu",
     icon: "x",
     action: "external",
     tooltipDefault: "Message on X",
