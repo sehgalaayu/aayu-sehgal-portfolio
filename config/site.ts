@@ -17,9 +17,9 @@ import { FaCertificate, FaMicrosoft, FaUniversity } from "react-icons/fa";
 import { SiCoursera } from "react-icons/si";
 
 export const aboutGreetings: AboutGreetings = {
-  morning: "Good morning !",
-  afternoon: "Good afternoon !",
-  evening: "Good evening !",
+  morning: "Good morning!",
+  afternoon: "Good afternoon!",
+  evening: "Good evening!",
 };
 
 export const aboutItems: AboutItem[] = [

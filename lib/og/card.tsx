@@ -14,7 +14,7 @@ const RULE = "rgba(255,255,255,0.08)";
 
 const font = (file: string) => readFileSync(path.join(process.cwd(), "lib/fonts", file));
 const fonts = [
-  { name: "Serif", data: font("GeistSerif-Regular.ttf"), weight: 400 as const, style: "normal" as const },
+  { name: "Display", data: font("Geist-Bold.ttf"), weight: 700 as const, style: "normal" as const },
   { name: "Sans", data: font("DM-Sans-Semibold.ttf"), weight: 600 as const, style: "normal" as const },
   { name: "Mono", data: font("GeistMono-Regular.ttf"), weight: 400 as const, style: "normal" as const },
 ];
@@ -40,9 +40,9 @@ export function renderOgCard({ title, subtitle, meta }: OgCardInput) {
           width: "100%",
           height: "100%",
           padding: `${INSET - 8}px ${INSET}px`,
-          backgroundColor: "#0b0b0c",
+          backgroundColor: "#151210",
           backgroundImage:
-            "radial-gradient(900px 420px at 88% -10%, rgba(35,112,190,0.22), transparent 70%)",
+            "radial-gradient(900px 420px at 88% -10%, rgba(220,108,52,0.24), transparent 70%)",
           color: INK,
           fontFamily: "Sans",
         }}
@@ -65,10 +65,11 @@ export function renderOgCard({ title, subtitle, meta }: OgCardInput) {
         <div style={{ display: "flex", flexDirection: "column", marginTop: "auto" }}>
           <div
             style={{
-              fontFamily: "Serif",
+              fontFamily: "Display",
+              fontWeight: 700,
               fontSize: titleSize,
               lineHeight: 1,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.04em",
             }}
           >
             {title}
@@ -101,7 +102,7 @@ export function renderOgCard({ title, subtitle, meta }: OgCardInput) {
         >
           <span style={{ color: MUTED }}>{meta}</span>
           <div style={{ display: "flex", alignItems: "center", gap: 10, color: MUTED }}>
-            <div style={{ width: 8, height: 8, borderRadius: 8, backgroundColor: "#22c55e" }} />
+            <div style={{ width: 8, height: 8, borderRadius: 8, backgroundColor: "#e0703a" }} />
             Building AI at Skribe
           </div>
         </div>

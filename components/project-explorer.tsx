@@ -474,7 +474,7 @@ export function ProjectExplorer({
                   open={isOpen}
                   className="-rotate-6 transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-12 motion-safe:group-focus-visible:-translate-y-0.5 motion-safe:group-focus-visible:-rotate-12 motion-reduce:rotate-0 motion-reduce:transition-none"
                 />
-                <span className="relative isolate -rotate-2 px-2.5 py-1 font-serif text-xl italic leading-none text-foreground transition-transform duration-200 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:rotate-0 motion-reduce:rotate-0 motion-reduce:transition-none">
+                <span className="relative isolate px-2.5 py-1 font-serif text-lg leading-none text-foreground transition-transform duration-200 motion-safe:group-hover:rotate-0 motion-safe:group-focus-visible:rotate-0 motion-reduce:rotate-0 motion-reduce:transition-none">
                   <span
                     aria-hidden="true"
                     className="absolute inset-0 -z-10 bg-muted/70"
@@ -560,7 +560,7 @@ export function ProjectExplorer({
                 />
               </div>
               <div className="flex items-start gap-3 pt-2">
-                <div className="line-clamp-2 min-w-0 flex-1 font-serif text-lg italic leading-5">
+                <div className="line-clamp-2 min-w-0 flex-1 font-serif text-base leading-5">
                   {activeProject.title}
                 </div>
                 <span className="shrink-0 pt-1 font-mono text-[10px] text-muted-foreground">

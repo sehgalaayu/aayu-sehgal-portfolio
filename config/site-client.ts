@@ -34,8 +34,8 @@ export const bannerClientConfig: PortfolioConfig["banner"] = {
 };
 
 export const footerClientConfig: FooterConfig = {
-  quote: "The soul becomes dyed with the color of its thoughts.",
-  attribution: "Marcus Aurelius",
+  quote: "Make it work, make it right, make it fast.",
+  attribution: "Kent Beck",
   credit: "Design adapted from akoder.xyz (MIT).",
   artwork: {
     src: "/images/footer-garden-strip.webp",

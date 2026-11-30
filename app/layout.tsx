@@ -12,7 +12,9 @@ import { socialsConfig } from "@/config/socials";
 import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/next";
 import { Metadata, Viewport } from "next";
-import { DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistPixelSquare } from "geist/font/pixel";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -24,20 +26,6 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#141414" },
   ],
 };
-
-const DmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -150,8 +138,8 @@ export default function RootLayout({
       lang="en"
       className={cn(
         "bg-background font-sans",
-        DmSans.variable,
-        instrumentSerif.variable,
+        GeistSans.variable,
+        GeistPixelSquare.variable,
       )}
       suppressHydrationWarning
     >
