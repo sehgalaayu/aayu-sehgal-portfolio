@@ -9,7 +9,7 @@ import { GitHubSection } from "@/components/landing/github-section";
 import { Hero } from "@/components/landing/hero";
 import { Insights } from "@/components/landing/insights";
 import { ProfileBanner } from "@/components/landing/profile-banner";
-import { HomeProjectExplorer } from "@/components/landing/home-project-explorer";
+import { Work } from "@/components/landing/work";
 import { HomeSectionRail } from "@/components/landing/home-section-rail";
 import { GitSkeleton } from "@/components/skeletons/github-skeleton";
 import { Skills } from "@/components/landing/skills";
@@ -57,12 +57,7 @@ const staticSections: Partial<
   about: () => <About />,
   experience: () => <Experience />,
   testimonials: () => <Testimonials />,
-  projects: () => (
-    <HomeProjectExplorer
-      projects={explorerProjects}
-      title={projectsSectionConfig.title}
-    />
-  ),
+  projects: () => <Work />,
   components: () => <ComponentHighlights />,
   bookmarks: () => <Bookmarks />,
   bookshelf: () => <Bookshelf books={getEnabledBooks()} />,

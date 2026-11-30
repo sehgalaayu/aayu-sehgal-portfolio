@@ -70,7 +70,7 @@ export function FooterScene({ children }: { children?: ReactNode }) {
       >
         <figure className="max-w-sm text-center">
           <m.blockquote
-            className="text-balance font-serif text-xl leading-snug tracking-tight text-foreground"
+            className="text-balance font-serif text-2xl italic leading-snug text-foreground"
             variants={{ visible: { transition: { staggerChildren: 0.075 } } }}
           >
             <p>

@@ -102,8 +102,6 @@ export interface PersonalInfo {
 }
 
 export interface HeroConfig {
-  /** Lines the hero agent trace types out, "command → result". */
-  trace: string[];
   greeting: string;
   waveEmoji: string | React.ElementType;
   headlineBefore: string;

@@ -20,17 +20,8 @@ export function Experience() {
           const header = (
             <div className="flex items-baseline justify-between gap-4">
               <div className="min-w-0">
-                <h3 className="flex items-center gap-2 text-base font-semibold text-balance">
+                <h3 className="text-base font-semibold text-balance">
                   {item.company}
-                  {isCurrent && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                      <span className="relative flex size-1.5">
-                        <span className="absolute inline-flex size-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
-                        <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
-                      </span>
-                      Now
-                    </span>
-                  )}
                 </h3>
                 <p className="text-sm text-muted-foreground">{item.role}</p>
               </div>

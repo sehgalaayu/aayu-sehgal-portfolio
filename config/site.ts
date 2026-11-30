@@ -25,21 +25,21 @@ export const aboutGreetings: AboutGreetings = {
 export const aboutItems: AboutItem[] = [
   {
     id: "build",
-    lead: "I'm Aayu. I build LLM features that run in production",
+    lead: "What I build",
     illustration: "browser",
-    body: "RAG search, agents that call real tools, and the Python backends, crons and crawlers that keep them fed.",
+    body: "LLM features that run in production: RAG search, agents that call real tools, and the Python backends, crons and crawlers that keep them fed.",
   },
   {
     id: "share",
-    lead: "I care about the boring parts",
+    lead: "What I care about",
     illustration: "notebook",
-    body: "monitoring, re-indexing, alerting and data fixes, because that is what keeps an AI feature working after the demo.",
+    body: "the boring parts. Monitoring, re-indexing, alerting and data fixes are what keep an AI feature working after the demo.",
   },
   {
     id: "learn",
-    lead: "Day to day I work with Claude Code and custom skills",
+    lead: "How I work",
     illustration: "plane",
-    body: "and I'm always looking for the next hard retrieval or agent problem to ship.",
+    body: "with Claude Code and custom skills every day, shipping small and often, then watching what breaks.",
   },
 ];
 

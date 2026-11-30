@@ -101,10 +101,7 @@ export function renderOgCard({ title, subtitle, meta }: OgCardInput) {
           }}
         >
           <span style={{ color: MUTED }}>{meta}</span>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, color: MUTED }}>
-            <div style={{ width: 8, height: 8, borderRadius: 8, backgroundColor: "#e0703a" }} />
-            Building AI at Skribe
-          </div>
+          <span style={{ color: MUTED }}>AI full-stack engineer at Skribe</span>
         </div>
       </div>
     ),

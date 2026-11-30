@@ -2,7 +2,6 @@
 
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { AgentTrace } from "@/components/landing/agent-trace";
 import { heroConfig } from "@/config/hero";
 import { personalClientConfig } from "@/config/site-client";
 import { useEffect, useState } from "react";
@@ -48,7 +47,7 @@ export function Hero() {
       <div className="flex flex-col items-start gap-2">
         <div className="w-full min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 max-sm:justify-between">
-            <p className="font-pixel text-2xl leading-none tracking-tight text-foreground sm:text-[1.75rem]">
+            <p className="font-serif text-[1.75rem] leading-none tracking-tight text-foreground sm:text-[2rem]">
               {heroConfig.greeting}
             </p>
             <span
@@ -109,9 +108,6 @@ export function Hero() {
             )}
           </p>
 
-          <div className={`${styles.description} no-js-visible`}>
-            <AgentTrace />
-          </div>
         </div>
       </div>
 
