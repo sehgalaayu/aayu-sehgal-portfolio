@@ -182,6 +182,7 @@ export type SkillIcon =
   | "nextjs"
   | "gcp"
   | "aws"
+  | "digitalocean"
   | "docker"
   | "linux"
   | "newrelic";

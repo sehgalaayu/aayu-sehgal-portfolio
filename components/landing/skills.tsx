@@ -11,6 +11,7 @@ import { FaAws } from "react-icons/fa";
 import { LuDatabaseZap, LuWorkflow } from "react-icons/lu";
 import {
   SiAnthropic,
+  SiDigitalocean,
   SiDocker,
   SiExpress,
   SiFastapi,
@@ -44,6 +45,7 @@ const skillIconMap: Record<SkillIcon, ComponentType<{ size: string }>> = {
   nextjs: NextjsIcon,
   gcp: (p) => <SiGooglecloud {...p} color="#4285F4" />,
   aws: (p) => <FaAws {...p} color="#FF9900" />,
+  digitalocean: (p) => <SiDigitalocean {...p} color="#0080FF" />,
   docker: (p) => <SiDocker {...p} color="#2496ED" />,
   linux: SiLinux,
   newrelic: (p) => <SiNewrelic {...p} color="#1CE783" />,
