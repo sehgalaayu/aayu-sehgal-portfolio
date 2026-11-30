@@ -40,6 +40,7 @@ export const skillsConfig: SkillItem[] = [
   s("react", "React", "react", "frontend", 15),
   s("nextjs", "Next.js", "nextjs", "frontend", 16),
 
+  s("gcp", "GCP", "gcp", "infra", 16.5),
   s("aws", "AWS EC2", "aws", "infra", 17),
   s("docker", "Docker", "docker", "infra", 18),
   s("linux", "Linux, cron, tmux", "linux", "infra", 19),

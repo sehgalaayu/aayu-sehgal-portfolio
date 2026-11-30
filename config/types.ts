@@ -180,6 +180,7 @@ export type SkillIcon =
   | "redis"
   | "react"
   | "nextjs"
+  | "gcp"
   | "aws"
   | "docker"
   | "linux"
