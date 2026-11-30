@@ -236,6 +236,8 @@ export interface Project {
   image: string;
   imageAlt: string;
   imageTone: "light" | "dark";
+  /** Optional muted product film shown instead of the still image. */
+  video?: { mp4: string; webm: string; poster: string };
   faviconTone?: "light" | "dark";
   liveUrl?: string;
   githubUrl?: string;

@@ -1,3 +1,4 @@
+import { ProjectVideo } from "@/components/shared/project-video";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { projectsConfig, projectsSectionConfig } from "@/config/projects";
 import Image from "next/image";
@@ -26,15 +27,23 @@ export function Work() {
           href={`/project/${featured.id}`}
           className="group relative block overflow-hidden rounded-xl border bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
         >
-          <Image
-            src={featured.image}
-            alt={featured.imageAlt}
-            width={1600}
-            height={900}
-            sizes="(min-width: 768px) 420px, 100vw"
-            className="aspect-[16/10] w-full object-cover object-left-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
-            priority
-          />
+          {featured.video ? (
+            <ProjectVideo
+              video={featured.video}
+              label={`${featured.title} product film`}
+              className="aspect-video w-full object-cover"
+            />
+          ) : (
+            <Image
+              src={featured.image}
+              alt={featured.imageAlt}
+              width={1600}
+              height={900}
+              sizes="(min-width: 768px) 420px, 100vw"
+              className="aspect-[16/10] w-full object-cover object-left-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+              priority
+            />
+          )}
         </Link>
 
         <div className="min-w-0">

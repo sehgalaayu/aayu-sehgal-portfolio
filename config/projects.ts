@@ -17,6 +17,11 @@ export const projectsConfig: Project[] = [
       "A live product with paying students. Students practise topic-wise questions and PYQs, sit weekly subject, mini and grand tests with their own timer, and get a readiness score built from accuracy, syllabus covered and ranked results. Admins upload questions from Word files, review them, schedule tests and watch usage in a stats dashboard. 64 students and 1,400+ answers in the first month.",
     image: "/projects/ruleoutmed.webp",
     imageAlt: "RuleOutMed student dashboard with FMGE readiness score and test series",
+    video: {
+      mp4: "/projects/ruleoutmed.mp4",
+      webm: "/projects/ruleoutmed.webm",
+      poster: "/projects/ruleoutmed-poster.webp",
+    },
     imageTone: "dark",
     liveUrl: "https://ruleoutmed.com",
     tags: ["Next.js", "TypeScript", "Payments", "Three.js", "EdTech"],
