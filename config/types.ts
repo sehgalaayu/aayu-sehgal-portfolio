@@ -10,6 +10,7 @@ export type SectionId =
   | "projects"
   | "experience"
   | "education"
+  | "search"
   | "services"
   | "workflow"
   | "github"

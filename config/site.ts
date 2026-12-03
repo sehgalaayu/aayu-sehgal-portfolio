@@ -124,6 +124,7 @@ export const siteConfig: PortfolioConfig = {
   personal: personalClientConfig,
   sectionOrder: [
     "projects",
+    "search",
     "experience",
     "education",
     "skills",
@@ -146,6 +147,7 @@ export const siteConfig: PortfolioConfig = {
     sponsors: false,
     experience: true,
     education: true,
+    search: true,
     services: false,
     workflow: false,
     github: true,

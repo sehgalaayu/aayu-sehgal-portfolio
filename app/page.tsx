@@ -11,6 +11,7 @@ import { Hero } from "@/components/landing/hero";
 import { Insights } from "@/components/landing/insights";
 import { ProfileBanner } from "@/components/landing/profile-banner";
 import { Work } from "@/components/landing/work";
+import { ResumeSearch } from "@/components/landing/resume-search";
 import { HomeSectionRail } from "@/components/landing/home-section-rail";
 import { GitSkeleton } from "@/components/skeletons/github-skeleton";
 import { Skills } from "@/components/landing/skills";
@@ -62,6 +63,7 @@ const staticSections: Partial<
   ),
   testimonials: () => <Testimonials />,
   projects: () => <Work />,
+  search: () => <ResumeSearch />,
   components: () => <ComponentHighlights />,
   bookmarks: () => <Bookmarks />,
   bookshelf: () => <Bookshelf books={getEnabledBooks()} />,
