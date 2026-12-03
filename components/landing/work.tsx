@@ -1,4 +1,3 @@
-import { ProjectVideo } from "@/components/shared/project-video";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { projectsConfig, projectsSectionConfig } from "@/config/projects";
 import Image from "next/image";
@@ -23,64 +22,50 @@ export function Work() {
     <section className="border-t border-dashed pt-6">
       <h2 className="section-heading">{projectsSectionConfig.title}</h2>
 
-      <article className="grid gap-6 px-6 py-6 md:grid-cols-[1.15fr_1fr] md:items-center">
+      <article className="grid gap-5 px-6 py-6 sm:grid-cols-[minmax(0,15rem)_1fr] sm:items-start">
         <Link
           href={`/project/${featured.id}`}
-          className="group relative block overflow-hidden rounded-xl border bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+          className="group block overflow-hidden rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
         >
-          {featured.video ? (
-            <ProjectVideo
-              video={featured.video}
-              label={`${featured.title} product film`}
-              className="aspect-video w-full object-cover"
-            />
-          ) : (
-            <Image
-              src={featured.image}
-              alt={featured.imageAlt}
-              width={1600}
-              height={900}
-              sizes="(min-width: 768px) 420px, 100vw"
-              className="aspect-[16/10] w-full object-cover object-left-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
-              priority
-            />
-          )}
+          <Image
+            src={featured.image}
+            alt={featured.imageAlt}
+            width={1600}
+            height={1000}
+            sizes="(min-width: 640px) 240px, 100vw"
+            className="aspect-[16/10] w-full object-cover object-left-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+            priority
+          />
         </Link>
 
         <div className="min-w-0">
-          <h3 className="font-serif text-4xl leading-none tracking-tight text-balance">
+          <h3 className="font-medium">
             {featured.title}
+            <span className="font-normal text-muted-foreground">, {featured.tagline}</span>
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground text-pretty">
+          <p className="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-muted-foreground text-pretty">
             {featured.description}
           </p>
-          <ul className="mt-4 flex flex-wrap gap-1.5">
-            {featured.tags.slice(0, 4).map((tag) => (
-              <li
-                key={tag}
-                className="rounded-md border border-dashed px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
+          <p className="mt-2 text-xs text-muted-foreground/80">
+            {featured.tags.slice(0, 4).join(" · ")}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
             {featured.liveUrl && (
               <a
                 href={featured.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="micro-transition inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="micro-transition inline-flex items-center gap-1 text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
               >
                 {featuredHost}
-                <ArrowUpRight className="size-3.5" />
+                <ArrowUpRight className="size-3" />
               </a>
             )}
             <Link
               href={`/project/${featured.id}`}
-              className="micro-transition text-muted-foreground underline decoration-dashed underline-offset-4 hover:text-foreground"
+              className="micro-transition text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
             >
-              Read the case study
+              Case study
             </Link>
           </div>
         </div>
