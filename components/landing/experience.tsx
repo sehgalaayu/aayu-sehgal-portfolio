@@ -1,17 +1,24 @@
 import { experienceConfig, experienceSectionConfig } from "@/config/experience";
+import type { ExperienceItem } from "@/config/types";
 
-const enabledExperience = experienceConfig
-  .filter((item) => item.enabled !== false)
-  .sort((a, b) => a.order - b.order);
+export function Experience({
+  title = experienceSectionConfig.title,
+  items = experienceConfig,
+}: {
+  title?: string;
+  items?: ExperienceItem[];
+}) {
+  const enabledExperience = items
+    .filter((item) => item.enabled !== false)
+    .sort((a, b) => a.order - b.order);
 
-export function Experience() {
   if (!enabledExperience.length) {
     return null;
   }
 
   return (
     <section className="border-t border-dashed pt-6">
-      <h2 className="section-heading">{experienceSectionConfig.title}</h2>
+      <h2 className="section-heading">{title}</h2>
       <ol>
         {enabledExperience.map((item) => {
           const isCurrent = /present/i.test(item.period);

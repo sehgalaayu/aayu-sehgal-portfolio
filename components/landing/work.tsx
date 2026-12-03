@@ -9,6 +9,7 @@ const projects = projectsConfig
   .sort((a, b) => a.order - b.order);
 
 const [featured, ...rest] = projects;
+const years = [...new Set(rest.map((project) => project.year))].sort((a, b) => b - a);
 
 function host(url?: string) {
   return url ? new URL(url).hostname.replace(/^www\./, "") : null;
@@ -85,25 +86,31 @@ export function Work() {
         </div>
       </article>
 
-      <ol className="border-t border-dashed">
-        {rest.map((project) => (
-          <li key={project.id} className="border-b border-dashed last:border-b-0">
-            <Link
-              href={`/project/${project.id}`}
-              className="group micro-transition grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-0.5 px-6 py-3.5 hover:bg-muted/30 focus-visible:bg-muted/30 focus-visible:outline-none sm:grid-cols-[10rem_1fr_auto]"
-            >
-              <span className="font-medium">{project.title}</span>
-              <span className="col-start-1 row-start-2 truncate text-sm text-muted-foreground sm:col-start-2 sm:row-start-1">
-                {project.tagline}
-              </span>
-              <span className="col-start-2 row-span-2 row-start-1 flex items-center gap-3 font-mono text-xs tabular-nums text-muted-foreground sm:col-start-3 sm:row-span-1">
-                {project.year}
-                <ArrowUpRight className="size-3.5 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      {years.map((year) => (
+        <div key={year}>
+          <h3 className="border-y border-dashed bg-muted/10 px-6 py-1.5 font-serif text-lg italic text-muted-foreground">
+            {year}
+          </h3>
+          <ol>
+            {rest
+              .filter((project) => project.year === year)
+              .map((project) => (
+                <li key={project.id} className="border-b border-dashed last:border-b-0">
+                  <Link
+                    href={`/project/${project.id}`}
+                    className="group micro-transition grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-0.5 px-6 py-3.5 hover:bg-muted/30 focus-visible:bg-muted/30 focus-visible:outline-none sm:grid-cols-[12.5rem_1fr_auto]"
+                  >
+                    <span className="font-medium">{project.title}</span>
+                    <span className="col-start-1 row-start-2 truncate text-sm text-muted-foreground sm:col-start-2 sm:row-start-1">
+                      {project.tagline}
+                    </span>
+                    <ArrowUpRight className="col-start-2 row-span-2 row-start-1 size-3.5 self-center text-muted-foreground transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 sm:col-start-3 sm:row-span-1" />
+                  </Link>
+                </li>
+              ))}
+          </ol>
+        </div>
+      ))}
     </section>
   );
 }

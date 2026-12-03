@@ -9,6 +9,7 @@ export type SectionId =
   | "testimonials"
   | "projects"
   | "experience"
+  | "education"
   | "services"
   | "workflow"
   | "github"

@@ -38,6 +38,13 @@ export const experienceConfig: ExperienceItem[] = [
     order: 2,
     enabled: true,
   },
+];
+
+export const educationSectionConfig = {
+  title: "Education",
+};
+
+export const educationConfig: ExperienceItem[] = [
   {
     id: "bennett",
     role: "B.Tech, Computer Science",
@@ -45,7 +52,7 @@ export const experienceConfig: ExperienceItem[] = [
     period: "2022 — Jun 2026",
     summary: "CGPA 8.0/10.",
     highlights: [],
-    order: 3,
+    order: 1,
     enabled: true,
   },
 ];

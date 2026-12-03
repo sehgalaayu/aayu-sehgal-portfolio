@@ -1,5 +1,6 @@
 import { About } from "@/components/landing/about";
 import { Experience } from "@/components/landing/experience";
+import { educationConfig, educationSectionConfig } from "@/config/experience";
 import { Bookmarks } from "@/components/landing/bookmarks";
 import { Bookshelf } from "@/components/landing/bookshelf";
 import { Certifications } from "@/components/landing/certifications";
@@ -56,6 +57,9 @@ const staticSections: Partial<
   skills: () => <Skills />,
   about: () => <About />,
   experience: () => <Experience />,
+  education: () => (
+    <Experience title={educationSectionConfig.title} items={educationConfig} />
+  ),
   testimonials: () => <Testimonials />,
   projects: () => <Work />,
   components: () => <ComponentHighlights />,
