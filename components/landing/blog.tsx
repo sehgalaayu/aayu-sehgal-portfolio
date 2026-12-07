@@ -14,17 +14,17 @@ export async function Blog() {
       <h2 className="section-heading">Blog</h2>
       <ol className="px-6">
         {posts.slice(0, SHOWN).map((post) => (
-          <li key={post.url} className="border-b border-dashed py-6 last:border-b-0">
-            <article className="grid gap-x-8 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+          <li key={post.url} className="reveal border-b border-dashed py-6 last:border-b-0">
+            <article className="group grid gap-x-8 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
               <div className="min-w-0">
                 <h3 className="font-serif text-2xl italic leading-tight text-balance [overflow-wrap:break-word]">
                   <a
                     href={post.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="micro-transition rounded-sm hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    className="press inline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                   >
-                    {post.title}
+                    <span className="underline-draw pb-0.5">{post.title}</span>
                   </a>
                 </h3>
                 {post.summary && (
@@ -41,10 +41,10 @@ export async function Blog() {
                 rel="noreferrer"
                 tabIndex={-1}
                 aria-hidden="true"
-                className="micro-transition inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+                className="micro-transition inline-flex items-center gap-1.5 text-sm text-muted-foreground group-hover:text-foreground"
               >
                 Read
-                <ArrowUpRight className="size-3.5" />
+                <ArrowUpRight className="size-3.5 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
               </a>
             </article>
           </li>
@@ -55,7 +55,7 @@ export async function Blog() {
           href={MEDIUM_PROFILE}
           target="_blank"
           rel="noreferrer"
-          className="micro-transition rounded-full border bg-muted/30 px-4 py-1.5 text-sm hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="micro-transition press rounded-full border bg-muted/30 px-4 py-1.5 text-sm hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           All posts on Medium
         </a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { corpus, search, tokenize } from "@/lib/resume-search";
+import type React from "react";
 import { useEffect, useMemo, useState } from "react";
 
 const SUGGESTIONS = ["how do you keep search fresh", "slack bots", "crawlers", "payments", "FMGE"];
@@ -66,7 +67,7 @@ export function ResumeSearch() {
               type="button"
               onClick={() => setQuery(s)}
               aria-pressed={query === s}
-              className="micro-transition rounded-sm underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 aria-pressed:text-foreground aria-pressed:decoration-primary"
+              className="micro-transition press rounded-sm underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 aria-pressed:text-foreground aria-pressed:decoration-primary"
             >
               {s}
             </button>
@@ -74,12 +75,24 @@ export function ResumeSearch() {
         </div>
 
         <ol className="mt-6 divide-y divide-dashed border-y border-dashed">
-          {hits.map((hit) => (
-            <li key={hit.chunk.id} className="py-4">
-              <div className="flex items-baseline justify-between gap-4">
+          {hits.map((hit, i) => (
+            <li
+              key={hit.chunk.id}
+              style={{ "--i": i } as React.CSSProperties}
+              className="result-in py-4"
+            >
+              <div className="flex items-center justify-between gap-4">
                 <span className="text-sm font-medium">{hit.chunk.source}</span>
-                <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                  {hit.score.toFixed(2)}
+                <span className="flex items-center gap-2.5">
+                  <span aria-hidden="true" className="h-1 w-14 overflow-hidden rounded-full bg-muted">
+                    <span
+                      className="block h-full origin-left rounded-full bg-primary/70 transition-transform duration-500 ease-out"
+                      style={{ transform: `scaleX(${hit.score / hits[0].score})` }}
+                    />
+                  </span>
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                    {hit.score.toFixed(2)}
+                  </span>
                 </span>
               </div>
               <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-muted-foreground">

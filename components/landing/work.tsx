@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { projectsConfig, projectsSectionConfig } from "@/config/projects";
 import type { Project } from "@/config/types";
+import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { IconType } from "react-icons";
@@ -57,13 +58,14 @@ function StackIcons({ tags }: { tags: string[] }) {
   return (
     <div className="flex items-center gap-2">
       <ul className="flex -space-x-2">
-        {shown.map((tag) => {
+        {shown.map((tag, i) => {
           const { icon: Icon, color } = STACK_ICONS[tag];
           return (
             <li
               key={tag}
               title={tag}
-              className="grid size-8 place-items-center rounded-full border bg-card ring-2 ring-background"
+              style={{ "--i": i } as React.CSSProperties}
+              className="grid size-8 place-items-center rounded-full border bg-card ring-2 ring-background transition-transform duration-300 ease-out motion-safe:group-hover:[transform:translateX(calc(var(--i)*7px))]"
             >
               <Icon aria-hidden="true" className="size-4" color={color} />
               <span className="sr-only">{tag}</span>
@@ -78,12 +80,12 @@ function StackIcons({ tags }: { tags: string[] }) {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="min-w-0">
+    <article className="group reveal min-w-0">
       <Link
         href={`/project/${project.id}`}
         tabIndex={-1}
         aria-hidden="true"
-        className="group block overflow-hidden rounded-xl border bg-muted/20"
+        className="block overflow-hidden rounded-xl border bg-muted/20 transition-[transform,box-shadow,border-color] duration-300 ease-out group-hover:border-foreground/20 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:shadow-[0_14px_32px_-14px_rgb(0_0_0/0.55)]"
       >
         <Image
           src={project.image}
@@ -99,9 +101,9 @@ function ProjectCard({ project }: { project: Project }) {
         <h3 className="min-w-0 font-serif text-2xl italic leading-tight [overflow-wrap:break-word]">
           <Link
             href={`/project/${project.id}`}
-            className="micro-transition rounded-sm hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            className="press inline-block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
-            {project.title}
+            <span className="underline-draw pb-0.5">{project.title}</span>
           </Link>
         </h3>
         {project.liveUrl && (
@@ -112,7 +114,7 @@ function ProjectCard({ project }: { project: Project }) {
             aria-label={`Open ${project.title} live site`}
             className="micro-transition mt-1 shrink-0 rounded-sm text-muted-foreground hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
-            <ArrowUpRight className="size-5" />
+            <ArrowUpRight className="size-5 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
           </a>
         )}
       </div>
@@ -124,7 +126,7 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="mt-4 flex items-center justify-between gap-3">
         <StackIcons tags={project.tags} />
         {project.liveUrl && (
-          <span className="rounded-md border border-success/30 bg-success/10 px-2 py-0.5 text-xs text-success">
+          <span className="rounded-md border border-success/30 bg-success/10 px-2 py-0.5 text-xs text-success transition-colors duration-300 group-hover:bg-success/15">
             Live
           </span>
         )}

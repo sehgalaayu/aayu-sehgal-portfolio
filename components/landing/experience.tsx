@@ -39,7 +39,7 @@ export function Experience({
           );
 
           return (
-            <li key={item.id} className="border-b border-dashed last:border-b-0">
+            <li key={item.id} className="reveal border-b border-dashed last:border-b-0">
               {hasDetail ? (
                 <details className="group px-6 py-4" open={isCurrent}>
                   <summary className="micro-transition cursor-pointer list-none rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 [&::-webkit-details-marker]:hidden">
