@@ -11,6 +11,7 @@ import { Hero } from "@/components/landing/hero";
 import { Insights } from "@/components/landing/insights";
 import { ProfileBanner } from "@/components/landing/profile-banner";
 import { Work } from "@/components/landing/work";
+import { Blog } from "@/components/landing/blog";
 import { ResumeSearch } from "@/components/landing/resume-search";
 import { HomeSectionRail } from "@/components/landing/home-section-rail";
 import { GitSkeleton } from "@/components/skeletons/github-skeleton";
@@ -64,6 +65,7 @@ const staticSections: Partial<
   testimonials: () => <Testimonials />,
   projects: () => <Work />,
   search: () => <ResumeSearch />,
+  blog: () => <Blog />,
   components: () => <ComponentHighlights />,
   bookmarks: () => <Bookmarks />,
   bookshelf: () => <Bookshelf books={getEnabledBooks()} />,
@@ -74,7 +76,7 @@ const staticSections: Partial<
 
 export default function Home() {
   const showGithub =
-    siteConfig.sectionFlags.github && Boolean(process.env.GITHUB_TOKEN);
+    siteConfig.sectionFlags.github;
   const visibleSections = siteConfig.sectionOrder.filter(
     (id) => siteConfig.sectionFlags[id] && (id !== "github" || showGithub),
   );

@@ -11,6 +11,7 @@ export type SectionId =
   | "experience"
   | "education"
   | "search"
+  | "blog"
   | "services"
   | "workflow"
   | "github"

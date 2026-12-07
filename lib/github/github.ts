@@ -1,4 +1,5 @@
 import "server-only";
+import { parseContributionsHtml } from "./parse-contributions";
 
 const GITHUB_GRAPHQL_API = "https://api.github.com/graphql";
 
@@ -125,10 +126,28 @@ async function fetchContributionsPage(
   }
 }
 
+/**
+ * Without a token, read the public contributions calendar GitHub renders on
+ * every profile. Counts only; new-repository markers need the GraphQL API.
+ */
+export async function fetchPublicContributions(username: string): Promise<Contribution[]> {
+  try {
+    const res = await fetch(`https://github.com/users/${encodeURIComponent(username)}/contributions`, {
+      headers: { "User-Agent": "portfolio" },
+      next: { revalidate: 60 * 60 * 6 },
+    });
+    if (!res.ok) return [];
+    return parseContributionsHtml(await res.text());
+  } catch (error) {
+    console.error("GitHub contributions page request failed.", error);
+    return [];
+  }
+}
+
 export async function fetchGithubData(username: string): Promise<Contribution[]> {
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
-    throw new Error("GITHUB_TOKEN is missing");
+    return fetchPublicContributions(username);
   }
 
   const firstPage = await fetchContributionsPage(username, token);
