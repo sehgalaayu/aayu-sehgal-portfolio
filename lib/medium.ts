@@ -5,6 +5,9 @@ export type { Post };
 
 export const MEDIUM_PROFILE = "https://medium.com/@sehgalaayu";
 
+/** Medium posts that stay on Medium but are not shown here, matched by URL. */
+const HIDDEN = ["the-app-review-job-no-one-is-talking-about"];
+
 /** Posts from Medium's RSS, refreshed twice a day. Empty on any failure. */
 export async function fetchPosts(): Promise<Post[]> {
   try {
@@ -13,7 +16,9 @@ export async function fetchPosts(): Promise<Post[]> {
       next: { revalidate: 60 * 60 * 12 },
     });
     if (!res.ok) return [];
-    return parseMediumFeed(await res.text());
+    return parseMediumFeed(await res.text()).filter(
+      (post) => !HIDDEN.some((slug) => post.url.includes(slug)),
+    );
   } catch (error) {
     console.error("Medium feed request failed.", error);
     return [];
